@@ -1,0 +1,48 @@
+@startuml
+title Diagrama de Atividade – Gerenciar Sugestões e Scripts (Administrador)
+
+|Administrador|
+start
+:Acessa painel administrativo;
+:Escolhe o que deseja gerenciar;
+
+|Sistema|
+if (Gerenciar Sugestões?) then (Sim)
+  :Exibe lista de sugestões enviadas;
+  |Administrador|
+  :Seleciona uma sugestão;
+  |Sistema|
+  :Exibe opções "Responder" e "Excluir";
+  |Administrador|
+  :Executa a ação desejada;
+  |Sistema|
+  if (Excluir?) then (Sim)
+    :Remove sugestão do banco de dados;
+  else (Responder)
+    :Salva resposta e vincula à sugestão;
+  endif
+elseif (Gerenciar Scripts?)
+  :Exibe lista de comandos .bat;
+  |Administrador|
+  :Escolhe entre Adicionar, Editar ou Excluir;
+  |Sistema|
+  if (Adicionar novo script?) then (Sim)
+    :Exibe formulário de novo comando;
+    |Administrador|
+    :Preenche nome e conteúdo do script;
+    |Sistema|
+    :Salva script no banco de dados;
+  elseif (Editar?)
+    :Exibe scripts existentes;
+    |Administrador|
+    :Seleciona e altera conteúdo;
+    |Sistema|
+    :Atualiza informações no banco;
+  else (Excluir)
+    :Remove script selecionado do banco;
+  endif
+endif
+
+:Atualiza painel de gerenciamento;
+stop
+@enduml

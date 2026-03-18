@@ -1,0 +1,30 @@
+@startuml
+title Diagrama de Atividade – Login e Cadastro
+
+|Usuário|
+start
+:Abre página inicial;
+:Escolhe Login ou Cadastro;
+
+|Sistema|
+if (Login?) then (Sim)
+  :Exibe formulário de login;
+  |Usuário|
+  :Informa email e senha;
+  |Sistema|
+  if (Credenciais válidas?) then (Sim)
+    :Autentica usuário;
+    :Redireciona para o dashboard;
+  else (Não)
+    :Exibe mensagem de erro;
+  endif
+else (Cadastro)
+  :Exibe formulário de cadastro;
+  |Usuário|
+  :Preenche nome, email e senha;
+  |Sistema|
+  :Valida campos e cria conta;
+  :Confirma cadastro realizado;
+endif
+stop
+@enduml

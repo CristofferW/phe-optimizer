@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FF
+  BorderColor #2B6CB0
+  ArrowColor #2B6CB0
+}
+skinparam actor {
+  BackgroundColor #CCE0FF
+  BorderColor #2B6CB0
+}
+
+title PHE Optimizer – Diagrama de Casos de Uso
+
+actor "Usuário" as U
+actor "Administrador" as A
+
+rectangle "PHE Optimizer" {
+  (Fazer login) as UC1
+  (Cadastrar-se) as UC2
+  (Recuperar senha) as UC3
+  (Visualizar painel inicial) as UC4
+  (Enviar sugestão) as UC5
+  (Curtir sugestão) as UC6
+  (Visualizar sugestões em destaque) as UC7
+  (Visualizar otimizações gerais) as UC8
+  (Gerar script de otimização) as UC9
+  (Criar ponto de restauração) as UC10
+  (Restaurar aplicativos padrão) as UC11
+  (Gerenciar sugestões) as UC12
+  (Gerenciar comandos .bat) as UC13
+}
+
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+U --> UC10
+U --> UC11
+
+A --> UC12
+A --> UC13
+
+UC3 <.. UC1 : <<include>>
+UC9 <|-- UC8 : <<extend>>
+UC7 <.. UC4 : <<include>>
+
+@enduml
+    

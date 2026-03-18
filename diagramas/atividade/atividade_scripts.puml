@@ -1,0 +1,17 @@
+@startuml
+title Diagrama de Atividade – Gerar Script de Otimização
+
+|Usuário|
+start
+:Acessa “Otimizações Gerais”;
+:Seleciona opções desejadas;
+:Clica em “Gerar Script”;
+
+|Sistema|
+:Gera arquivo .bat com comandos;
+:Exibe explicação dos comandos;
+:Disponibiliza botão para download;
+|Usuário|
+:Baixa o script;
+stop
+@enduml

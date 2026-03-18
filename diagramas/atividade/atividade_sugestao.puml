@@ -1,0 +1,19 @@
+@startuml
+title Diagrama de Atividade – Enviar Sugestão
+
+|Usuário|
+start
+:Acessa página “Sugestões”;
+:Preenche título, categoria e descrição;
+:Clica em “Enviar”;
+
+|Sistema|
+:Valida campos;
+if (Campos válidos?) then (Sim)
+  :Salva sugestão no banco de dados;
+  :Exibe mensagem de sucesso;
+else (Não)
+  :Exibe mensagem de erro;
+endif
+stop
+@enduml
