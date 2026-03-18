@@ -14,7 +14,7 @@ Plataforma web para geração de **scripts .BAT personalizados** voltados à oti
 
 ## 🚀 Demonstração
 
-📸 *(adicione aqui prints ou GIF do sistema)*
+📸 ![Dashboard](assets/dashboard.png)
 
 ---
 
@@ -46,7 +46,6 @@ O **PHE Optimizer** permite que usuários gerem scripts de otimização de forma
 * Validação de entradas
 * Controle de acesso por sessão
 * Execução manual dos scripts
-* Boas práticas contra vulnerabilidades web
 
 ---
 
@@ -57,8 +56,6 @@ Este projeto pode ser integrado com **GitHub Actions** para:
 * ✔ Deploy automático
 * ✔ Testes automatizados (futuro)
 * ✔ Validação de código
-
-📌 *Diferencial importante para ambientes profissionais*
 
 ---
 
